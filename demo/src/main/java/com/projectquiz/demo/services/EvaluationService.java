@@ -22,6 +22,7 @@ public class EvaluationService {
     int skipped = 0;
 
     Map<String, String> responses = userResponse.getResponses();
+    java.util.Map<String, String> correctAnswers = new java.util.HashMap<>();
 
     for (Map.Entry<String, String> entry : responses.entrySet()) {
 
@@ -34,6 +35,8 @@ public class EvaluationService {
             skipped++;
             continue;
         }
+
+        correctAnswers.put(questionId, question.getAnswer());
 
         if (question.getAnswer().equalsIgnoreCase(userAnswer)) {
             correct++;
@@ -48,6 +51,7 @@ public class EvaluationService {
     result.setWrong(responses.size() - correct - skipped);
     result.setTimeTaken(userResponse.getEndTime() - userResponse.getStartTime());
     result.setPenalty(0);
+    result.setCorrectAnswers(correctAnswers);
 
     if (userResponse.getUserId() != null && userResponse.getSubject() != null) {
         analyticsService.updateStats(userResponse.getUserId(), userResponse.getSubject(), result);
